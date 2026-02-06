@@ -51,6 +51,22 @@ public class EmployeService {
         return employe;
     }
 
+    public Employe getEmploye(String employeId) {
+        logger.info("getEmploye | IN | employeId: {}", employeId);
+        Employe employe = null;
+        try {
+            employe = personalEvaluationDao.getUser(employeId);
+            if (employe != null) {
+                employe.setAuthLevelName(AuthLevel.fromCode(employe.getAuthLevel()).getDescription());
+                employe.setPositionName(Position.fromCode(employe.getPosition()).getDescription());
+            }
+        } catch (Exception e) {
+            logger.error("Error retrieving employe with employeId {}: {}", employeId, e.getMessage());
+        }
+        logger.info("getEmploye | OUT | employe: {}", employe);
+        return employe;
+    }
+
     public List<Employe> getReviewers(int authLevel) {
         return personalEvaluationDao.getUserListByAuthLevel(authLevel);
     }
