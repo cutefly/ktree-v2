@@ -34,13 +34,16 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         // Corrected accessor methods for record
         String username = userInfo.employeId();
         String password = userInfo.pwd();
+        Integer authLevel = userInfo.authLevel();
 
         // Fetch authority_level
-        Optional<Integer> authorityLevelOptional = userInfoDao.findAuthorityLevelByUserId(username);
-        Integer authorityLevel = authorityLevelOptional.orElse(0); // Default to 0 if not found
+        // Optional<Integer> authorityLevelOptional =
+        // userInfoDao.findAuthorityLevelByUserId(username);
+        // Integer authorityLevel = authorityLevelOptional.orElse(0); // Default to 0 if
+        // not found
 
         List<GrantedAuthority> authorities = new ArrayList<>();
-        if (authorityLevel == AuthLevel.ADMIN.getCode()) {
+        if (authLevel == AuthLevel.ADMIN.getCode()) {
             authorities.add(new SimpleGrantedAuthority("ROLE_ADMIN"));
         } else {
             authorities.add(new SimpleGrantedAuthority("ROLE_USER"));

@@ -172,7 +172,7 @@ public class PersonalEvaluationController {
 					logger.debug("resultProjectScore employeId : {}", resultProjectScore.getEmployeId());
 					resultProjectScore.setUserAuth(ProjectUtil.calcUseAuth(employeId, resultProjectScore));
 					resultProjectScore.setUserDissent(ProjectUtil.calcUseDissent(employeId, resultProjectScore));
-					resultProjectScore.setAuthLevel(ProjectUtil.calcAuthLevel(employeId, resultProjectScore));
+					resultProjectScore.setConfirmLevel(ProjectUtil.calcConfirmLevel(employeId, resultProjectScore));
 					resultProjectScore.setEvaluable(ProjectUtil.calcEvaluable(employeId, resultProjectScore));
 					resultProjectScore.setDissentable(ProjectUtil.calcDissentable(employeId, resultProjectScore));
 
@@ -246,7 +246,7 @@ public class PersonalEvaluationController {
 					logger.debug("resultProjectScore employeId : {}", resultProjectScore.getEmployeId());
 					resultProjectScore.setUserAuth(ProjectUtil.calcUseAuth(employeId, resultProjectScore));
 					resultProjectScore.setUserDissent(ProjectUtil.calcUseDissent(employeId, resultProjectScore));
-					resultProjectScore.setAuthLevel(ProjectUtil.calcAuthLevel(employeId, resultProjectScore));
+					resultProjectScore.setConfirmLevel(ProjectUtil.calcConfirmLevel(employeId, resultProjectScore));
 					resultProjectScore.setEvaluable(ProjectUtil.calcEvaluable(employeId, resultProjectScore));
 					resultProjectScore.setDissentable(ProjectUtil.calcDissentable(employeId, resultProjectScore));
 
@@ -387,22 +387,22 @@ public class PersonalEvaluationController {
 			// additional attributes for popup
 			Date limitDayOfMonth = getLimitDate(Calendar.getInstance().getTime(), validWorkDate);
 
-			int useAuthLevel = ProjectUtil.calcAuthLevel(sessionEmployeId, projectScore);
+			int confirmLevel = ProjectUtil.calcConfirmLevel(sessionEmployeId, projectScore);
 			Boolean isAvailable = Calendar.getInstance().getTime().after(limitDayOfMonth) ? Boolean.FALSE
 					: Boolean.TRUE;
 
 			boolean commentable = false;
 			if (employeId.equals(sessionEmployeId) && projectScore.getStatus() < 5)
 				commentable = true;
-			else if (useAuthLevel == 1 && projectScore.getStatus() < 5)
+			else if (confirmLevel == 1 && projectScore.getStatus() < 5)
 				commentable = true;
-			else if (useAuthLevel == 2 && projectScore.getStatus() < 6)
+			else if (confirmLevel == 2 && projectScore.getStatus() < 6)
 				commentable = true;
 
-			model.addAttribute("useAuthLevel", useAuthLevel);
+			model.addAttribute("confirmLevel", confirmLevel);
 			model.addAttribute("isAvailable", isAvailable); // 평가 가능한지
 			model.addAttribute("commentable", commentable && isAvailable); // 평가 가능한지
-			logger.info("useAuthLevel : {}", model.getAttribute("useAuthLevel"));
+			logger.info("confirmLevel : {}", model.getAttribute("confirmLevel"));
 			logger.info("isAvailable : {}", model.getAttribute("isAvailable"));
 			logger.info("commentable : {}", model.getAttribute("commentable"));
 		}
@@ -426,7 +426,7 @@ public class PersonalEvaluationController {
 	public String projectDissentPop(@RequestParam(value = "employeId") String employeId,
 			@RequestParam(value = "yyyyMM") String yyyyMM,
 			@RequestParam(value = "dissent") String dissent,
-			@RequestParam(value = "authLevel") int authLevel,
+			@RequestParam(value = "confirmLevel") int confirmLevel,
 			@RequestParam(value = "comments1", defaultValue = "") String comments1,
 			@RequestParam(value = "comments2", defaultValue = "") String comments2,
 			HttpServletRequest request) {
@@ -434,8 +434,8 @@ public class PersonalEvaluationController {
 		ProjectScore projectScore = new ProjectScore();
 		String res;
 		int status = 0;
-		logger.info("saveProjectDissent | IN | authLevel=>" + authLevel);
-		switch (authLevel) {
+		logger.info("saveProjectDissent | IN | confirmLevel =>" + confirmLevel);
+		switch (confirmLevel) {
 			case 0:
 				status = 4;
 				break;
@@ -453,7 +453,7 @@ public class PersonalEvaluationController {
 		projectScore.setComments1(comments1);
 		projectScore.setComments2(comments2);
 		projectScore.setStatus(status);
-		projectScore.setConfirmNumber(1);
+		projectScore.setConfirmNumber(confirmLevel);
 
 		if (personalEvaluationService.saveProjectDissent(projectScore)) {
 			res = "S";
@@ -916,7 +916,7 @@ public class PersonalEvaluationController {
 	public String savePerformDissent(@RequestParam(value = "employeId") String employeId,
 			@RequestParam(value = "month") String yyyyMM,
 			@RequestParam(value = "dissent") String dissent,
-			@RequestParam(value = "useAuthLevel") int authLevel,
+			@RequestParam(value = "confirmLevel") int confirmLevel,
 			HttpServletRequest request) {
 		PerformanceScore performanceScore = new PerformanceScore();
 		String res;
@@ -924,7 +924,7 @@ public class PersonalEvaluationController {
 		performanceScore.setEmployeId(employeId);
 		performanceScore.setMonth(yyyyMM);
 		performanceScore.setDissent(dissent);
-		performanceScore.setConfirmNumber(authLevel);
+		performanceScore.setConfirmNumber(confirmLevel);
 
 		if (personalEvaluationService.savePerformDissent(performanceScore)) {
 			res = "S";

@@ -46,7 +46,7 @@ public class ResultProjectScore {
 	// Calculator fields
 	private boolean userAuth;
 	private boolean userDissent;
-	private int authLevel;
+	private int confirmLevel;
 	private boolean evaluable; // 평가가능 여부
 	private boolean dissentable; // 이의제기 가능 여부
 

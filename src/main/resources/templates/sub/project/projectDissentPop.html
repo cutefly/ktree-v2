@@ -12,7 +12,7 @@
                     <form class="form-signin" method="POST">
                         <input type="hidden" id="employeId" name="employeId" th:value="${employeId}"/>
                         <input type="hidden" id="yyyyMM" name="yyyyMM" th:value="${yyyyMM}"/>
-                        <input type="hidden" id="useAuthLevel" name="useAuthLevel" th:value="${useAuthLevel}"/>
+                        <input type="hidden" id="confirmLevel" name="confirmLevel" th:value="${confirmLevel}"/>
                         <fieldset>
                             <div><label>이의 사항 등록</label></div>
                             <div class="form-group">
@@ -20,11 +20,11 @@
                             </div>
                             <div><label>1차평가자 Comment</label></div>
                             <div class="form-group">
-                                <textarea name="comments1" id="comments1" class="form-control" rows="2" style="margin-top: 0px; margin-bottom: 0px; height: 60px; resizeable:false" th:readonly="${!(useAuthLevel == 1 && status < 6)}" th:text="${comments1}"></textarea>
+                                <textarea name="comments1" id="comments1" class="form-control" rows="2" style="margin-top: 0px; margin-bottom: 0px; height: 60px; resizeable:false" th:readonly="${!(confirmLevel == 1 && status < 6)}" th:text="${comments1}"></textarea>
                             </div>
                             <div><label>2차평가자 Comment</label></div>
                             <div class="form-group">
-                                <textarea name="comments2" id="comments2" class="form-control" rows="2" style="margin-top: 0px; margin-bottom: 0px; height: 60px; resizeable:false" th:readonly="${!(useAuthLevel == 2 && status < 6)}" th:text="${comments2}"></textarea>
+                                <textarea name="comments2" id="comments2" class="form-control" rows="2" style="margin-top: 0px; margin-bottom: 0px; height: 60px; resizeable:false" th:readonly="${!(confirmLevel == 2 && status < 6)}" th:text="${comments2}"></textarea>
                             </div>
 
                             <th:block th:if="${commentable}">
@@ -46,7 +46,7 @@
             var comments2 = $('#comments2').val();
             var employeId = $('#employeId').val();
             var yyyyMM = $('#yyyyMM').val();
-            var useAuthLevel = $('#useAuthLevel').val();
+            var confirmLevel = $('#confirmLevel').val();
             $.ajax({
                 url: 'saveProjectDissent',
                 type: 'post',
@@ -57,7 +57,7 @@
                     dissent: dissent,
                     comments1: comments1,
                     comments2: comments2,
-                    authLevel: useAuthLevel
+                    confirmLevel: confirmLevel
                 },
                 success: function(res){
                     if(res == 'S'){

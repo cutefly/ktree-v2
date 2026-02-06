@@ -5,10 +5,12 @@ import java.util.List;
 
 import kr.co.kpcard.ktree.domain.ProjectScore;
 import kr.co.kpcard.ktree.domain.ResultProjectScore;
+import lombok.extern.slf4j.Slf4j;
 
 /*
  * Project 관련 Utility Class
  */
+@Slf4j
 public class ProjectUtil {
 
     // 평가권한자 여부
@@ -45,23 +47,26 @@ public class ProjectUtil {
     }
 
     // 평가권한 레벨 계산
-    public static int calcAuthLevel(String sessionId, ResultProjectScore resultProjectScore) {
-        int authLevel = 0;
+    public static int calcConfirmLevel(String sessionId, ResultProjectScore resultProjectScore) {
+        int confirmLevel = 0;
 
-        authLevel = (sessionId.equals(resultProjectScore.getConfirm1())) ? 1
+        confirmLevel = (sessionId.equals(resultProjectScore.getConfirm1())) ? 1
                 : (sessionId.equals(resultProjectScore.getConfirm2())) ? 2 : 0;
 
-        return authLevel;
+        return confirmLevel;
     }
 
     // 평가자 여부
     public static boolean calcEvaluable(String sessionId, ResultProjectScore resultProjectScore) {
         boolean evaluable = false;
 
+        // 본인평가
         boolean condition0 = sessionId.equals(resultProjectScore.getEmployeId())
                 && (resultProjectScore.getStatus() == 0);
+        // 1차평가자이며 본인평가 완료
         boolean condition1 = sessionId.equals(resultProjectScore.getConfirm1())
                 && (resultProjectScore.getStatus() == 1);
+        // 2차평가자이며 1차평가 완료
         boolean condition2 = sessionId.equals(resultProjectScore.getConfirm2())
                 && (resultProjectScore.getStatus() == 2);
 

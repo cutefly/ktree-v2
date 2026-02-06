@@ -111,7 +111,8 @@ public class PersonalEvaluationService {
 				employe.getAuthLevel());
 
 		resultList.add(resultProjectScore);
-		resultHistoryList.add(projectScoreHistory);
+		if (projectScoreHistory != null)
+			resultHistoryList.add(projectScoreHistory);
 		resultMap.put("resultProjectScore", resultList);
 		resultMap.put("scoreHistory", resultHistoryList);
 
