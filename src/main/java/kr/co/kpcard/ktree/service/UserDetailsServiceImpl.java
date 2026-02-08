@@ -1,8 +1,8 @@
 package kr.co.kpcard.ktree.service;
 
-import kr.co.kpcard.ktree.app.enums.AuthLevel;
 import kr.co.kpcard.ktree.dao.UserInfoDao;
 import kr.co.kpcard.ktree.domain.UserInfo;
+import kr.co.kpcard.ktree.enums.AuthLevel;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;

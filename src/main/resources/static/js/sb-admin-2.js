@@ -218,7 +218,7 @@ var checkLimit = function(attr, e){
 	// formatting check
 	var	attrValue = attr.value;
 	var valuePattern = /^(\d{1,2})([.]\d{0,1}?)?$/;
-	console.log("pattern test : ", attrValue, valuePattern.test(attrValue));
+	// console.log("pattern test : ", attrValue, valuePattern.test(attrValue));
 	if ( valuePattern.test(attrValue) != true ) {
 		console.log("invalid patter : ^(\d{1})([.]\d{0,1}?)?$");
 		attr.value = "";

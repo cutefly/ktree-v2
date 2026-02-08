@@ -1,9 +1,9 @@
 package kr.co.kpcard.ktree.service;
 
-import kr.co.kpcard.ktree.app.enums.AuthLevel;
-import kr.co.kpcard.ktree.app.enums.Position;
 import kr.co.kpcard.ktree.dao.PersonalEvaluationDao;
 import kr.co.kpcard.ktree.domain.Employe;
+import kr.co.kpcard.ktree.enums.AuthLevel;
+import kr.co.kpcard.ktree.enums.Position;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

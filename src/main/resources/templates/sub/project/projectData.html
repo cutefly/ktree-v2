@@ -37,7 +37,7 @@
                 <input type="hidden" name="employeId" th:id="'employeId_' + ${iterStat.index}"
                     th:value="${projectScore.employeId}" />
                 <input type="hidden" name="confirmNumber" th:id="'confirmNumber_' + ${iterStat.index}"
-                    th:value="${projectScore.evaluable ? 2 : 0}" />
+                    th:value="${projectScore.confirmLevel}" />
             </td>
             <td th:text="${projectScore.employeName}"></td>
             <td th:text="${projectScore.divisionName}"></td>

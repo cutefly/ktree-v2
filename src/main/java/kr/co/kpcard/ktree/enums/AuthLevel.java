@@ -1,4 +1,4 @@
-package kr.co.kpcard.ktree.app.enums;
+package kr.co.kpcard.ktree.enums;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

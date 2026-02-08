@@ -293,7 +293,7 @@ public class PersonalEvaluationDao {
 		} catch (Exception e) {
 			logger.error("exception : {}", e.getMessage());
 		}
-		logger.info("updateProjectScoreListDAO | OUT | ");
+		logger.info("updateProjectScoreListDAO | OUT | result=> {}", result);
 
 		return result;
 	}

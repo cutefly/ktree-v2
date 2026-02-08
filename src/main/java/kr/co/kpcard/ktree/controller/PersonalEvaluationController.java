@@ -29,6 +29,7 @@ import kr.co.kpcard.ktree.domain.ProjectScore;
 import kr.co.kpcard.ktree.domain.ResultPerformanceScore;
 import kr.co.kpcard.ktree.domain.ResultProjectScore;
 import kr.co.kpcard.ktree.domain.TeamInfo;
+import kr.co.kpcard.ktree.enums.Status;
 import kr.co.kpcard.ktree.service.PersonalEvaluationService;
 import kr.co.kpcard.ktree.utility.DateUtil;
 import kr.co.kpcard.ktree.utility.ProjectUtil;
@@ -170,8 +171,10 @@ public class PersonalEvaluationController {
 				for (Object obj : (List<?>) result.get("resultProjectScore")) {
 					ResultProjectScore resultProjectScore = (ResultProjectScore) obj;
 					logger.debug("resultProjectScore employeId : {}", resultProjectScore.getEmployeId());
-					resultProjectScore.setUserAuth(ProjectUtil.calcUseAuth(employeId, resultProjectScore));
-					resultProjectScore.setUserDissent(ProjectUtil.calcUseDissent(employeId, resultProjectScore));
+					// resultProjectScore.setUserAuth(ProjectUtil.calcUseAuth(employeId,
+					// resultProjectScore));
+					// resultProjectScore.setUserDissent(ProjectUtil.calcUseDissent(employeId,
+					// resultProjectScore));
 					resultProjectScore.setConfirmLevel(ProjectUtil.calcConfirmLevel(employeId, resultProjectScore));
 					resultProjectScore.setEvaluable(ProjectUtil.calcEvaluable(employeId, resultProjectScore));
 					resultProjectScore.setDissentable(ProjectUtil.calcDissentable(employeId, resultProjectScore));
@@ -244,8 +247,10 @@ public class PersonalEvaluationController {
 				for (Object obj : (List<?>) result.get("resultProjectScore")) {
 					ResultProjectScore resultProjectScore = (ResultProjectScore) obj;
 					logger.debug("resultProjectScore employeId : {}", resultProjectScore.getEmployeId());
-					resultProjectScore.setUserAuth(ProjectUtil.calcUseAuth(employeId, resultProjectScore));
-					resultProjectScore.setUserDissent(ProjectUtil.calcUseDissent(employeId, resultProjectScore));
+					// resultProjectScore.setUserAuth(ProjectUtil.calcUseAuth(employeId,
+					// resultProjectScore));
+					// resultProjectScore.setUserDissent(ProjectUtil.calcUseDissent(employeId,
+					// resultProjectScore));
 					resultProjectScore.setConfirmLevel(ProjectUtil.calcConfirmLevel(employeId, resultProjectScore));
 					resultProjectScore.setEvaluable(ProjectUtil.calcEvaluable(employeId, resultProjectScore));
 					resultProjectScore.setDissentable(ProjectUtil.calcDissentable(employeId, resultProjectScore));
@@ -330,7 +335,7 @@ public class PersonalEvaluationController {
 						.confirmNumber(confirmNumber.get(i))
 						.build();
 
-				logger.debug(
+				logger.info(
 						String.format("add score : seq = %d, value = [%f, %f, %f, %f, %f, %f, %f, %f], confirm = %d",
 								seq.get(i),
 								score1.get(i), score2.get(i), score3.get(i), score4.get(i), score5.get(i),
@@ -437,13 +442,13 @@ public class PersonalEvaluationController {
 		logger.info("saveProjectDissent | IN | confirmLevel =>" + confirmLevel);
 		switch (confirmLevel) {
 			case 0:
-				status = 4;
+				status = Status.SELF_SET_COMMENT.getCode();
 				break;
 			case 1:
-				status = 5;
+				status = Status.FIRST_EVAL_COMMENT.getCode();
 				break;
 			case 2:
-				status = 6;
+				status = Status.SECOND_EVAL_COMMENT.getCode();
 				break;
 		}
 

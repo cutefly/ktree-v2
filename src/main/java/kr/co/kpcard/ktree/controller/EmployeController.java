@@ -1,8 +1,8 @@
 package kr.co.kpcard.ktree.controller;
 
-import kr.co.kpcard.ktree.app.enums.Position;
-import kr.co.kpcard.ktree.app.enums.AuthLevel;
 import kr.co.kpcard.ktree.domain.Employe;
+import kr.co.kpcard.ktree.enums.AuthLevel;
+import kr.co.kpcard.ktree.enums.Position;
 import kr.co.kpcard.ktree.service.DivisionService;
 import kr.co.kpcard.ktree.service.TeamService;
 import kr.co.kpcard.ktree.service.EmployeService;
