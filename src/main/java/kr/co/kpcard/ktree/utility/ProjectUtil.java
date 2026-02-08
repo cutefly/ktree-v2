@@ -8,8 +8,8 @@ import kr.co.kpcard.ktree.domain.ResultProjectScore;
 import kr.co.kpcard.ktree.enums.Status;
 import lombok.extern.slf4j.Slf4j;
 
-/*
- * Project 관련 Utility Class
+/**
+ * Project 관련 유틸리티 클래스
  */
 @Slf4j
 public class ProjectUtil {
@@ -57,7 +57,13 @@ public class ProjectUtil {
          * }
          */
 
-        // 평가권한 레벨 계산
+        /**
+         * 평가 권한 레벨을 계산합니다.
+         * 
+         * @param sessionId          현재 세션 ID.
+         * @param resultProjectScore 프로젝트 점수 결과.
+         * @return 평가 권한 레벨 (1: 1차 평가자, 2: 2차 평가자, 0: 본인평가).
+         */
         public static int calcConfirmLevel(String sessionId, ResultProjectScore resultProjectScore) {
                 int confirmLevel = 0;
 
@@ -67,7 +73,13 @@ public class ProjectUtil {
                 return confirmLevel;
         }
 
-        // 평가자 여부
+        /**
+         * 평가 가능 여부를 확인합니다.
+         * 
+         * @param sessionId          현재 세션 ID.
+         * @param resultProjectScore 프로젝트 점수 결과.
+         * @return 평가 가능하면 true, 그렇지 않으면 false.
+         */
         public static boolean calcEvaluable(String sessionId, ResultProjectScore resultProjectScore) {
                 boolean evaluable = false;
 
@@ -88,7 +100,13 @@ public class ProjectUtil {
                 return evaluable;
         }
 
-        // 이의제기자 여부
+        /**
+         * 이의 제기 가능 여부를 확인합니다.
+         * 
+         * @param sessionId          현재 세션 ID.
+         * @param resultProjectScore 프로젝트 점수 결과.
+         * @return 이의 제기 가능하면 true, 그렇지 않으면 false.
+         */
         public static boolean calcDissentable(String sessionId, ResultProjectScore resultProjectScore) {
                 boolean dissentable = false;
 
@@ -108,7 +126,13 @@ public class ProjectUtil {
                 return dissentable;
         }
 
-        // 나의 점수 계산
+        /**
+         * 지정된 직원의 프로젝트 점수를 계산합니다.
+         * 
+         * @param employeId     직원 ID.
+         * @param scoreHistList 프로젝트 점수 이력 목록.
+         * @return 직원의 점수 목록 (8개의 float 값).
+         */
         public static List<Float> calcMyScores(String employeId, List<ProjectScore> scoreHistList) {
                 List<Float> myScores = List.of(0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f);
 
