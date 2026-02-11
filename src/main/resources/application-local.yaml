@@ -2,25 +2,25 @@ spring:
   application:
     name: Ktree
 
-  datasource:
-    url: jdbc:postgresql://k3s.club012.com:5432/kpc_backoffice
-    username: kpc_backoffice
-    password: ${DB_PASSWORD}
-    driver-class-name: org.postgresql.Driver
-		
-#  config:
-#    import: vault://
-#  cloud:
-#    vault:
-#      uri: ${VAULT_ADDR}
-#      connection-timeout: 3000
-#      read-timeout: 10000
-#      authentication: TOKEN
-#      token: ${VAULT_TOKEN}
-#      kv:
-#        enabled: true
-#        backend: secret
-#        application-name: ktree-v2
+  # datasource:
+  #   url: jdbc:postgresql://db.club012.com:5432/kpc_backoffice
+  #   username: kpc_backoffice
+  #   password: ${DB_PASSWORD}
+  #   driver-class-name: org.postgresql.Driver
+
+  config:
+    import: vault://
+  cloud:
+    vault:
+      uri: ${VAULT_ADDR}
+      connection-timeout: 3000
+      read-timeout: 10000
+      authentication: TOKEN
+      token: ${VAULT_TOKEN}
+      kv:
+        enabled: true
+        backend: secret
+        application-name: ktree-v2
 
 mybatis:
   mapper-locations: classpath:mappers/*.xml,classpath:mappers/postgres/*.xml
