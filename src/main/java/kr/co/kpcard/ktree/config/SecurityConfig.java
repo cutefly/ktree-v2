@@ -29,8 +29,9 @@ public class SecurityConfig {
                                 // frameOptions.sameOrigin())) // Enable
                                 .authorizeHttpRequests(authorize -> authorize
                                                 .requestMatchers("/", "/login", "/css/**", "/js/**", "/images/**",
-                                                                "/fonts/**", "/less/**",
-                                                                "/scss/**", "/favicon.ico")
+                                                                "/fonts/**", "/less/**", "/scss/**", 
+                                                                "/actuator/**", 
+                                                                "/favicon.ico")
                                                 .permitAll() // Permit access to home, login page, static resources
                                                 // .requestMatchers("/password", "/change-password").permitAll()
                                                 .requestMatchers("/api/**",

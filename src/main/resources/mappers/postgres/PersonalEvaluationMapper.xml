@@ -19,9 +19,8 @@
             on E.DIVISION_CODE = D.DIVISION_CODE
           left OUTER join KPC_TEAM_INFO T
             on E.TEAM_CODE = T.TEAM_CODE
-          left OUTER join KPC_PERSONAL_AUTHORITY A
-            on E.EMPLOYE_ID = A.EMPLOYE_ID	
          where E.SEQ >= 0
+           AND E.USE_YN = 'Y'
 		]]>
 		<if
 			test='employeId != "kpc_admin"'>AND E.AUTH_LEVEL &lt; 4</if>
@@ -29,8 +28,8 @@
 			test='employeId != null'> AND E.EMPLOYE_ID=#{employeId}</if> 
 						<if
 			test='divisionCode != null and divisionCode > 0'> AND E.DIVISION_CODE=#{divisionCode}</if>
-						<if
-			test='useYn != null and useYn != ""'> AND E.USE_YN=#{useYn}</if> ORDER BY E.NAME </select>
+		ORDER BY E.NAME 
+	</select>
 
 	<select id="getDivision" parameterType="HashMap"
 		resultType="kr.co.kpcard.ktree.domain.DivisionInfo"> SELECT D.DIVISION_CODE AS code,
@@ -459,8 +458,6 @@
             on E.TEAM_CODE = T.TEAM_CODE
           left outer join KPC_PERSONAL_PROJECT_SCORE_HST PS
             on E.EMPLOYE_ID = PS.EMPLOYE_ID AND PS.MONTH = #{month}
-          left outer join KPC_PERSONAL_AUTHORITY A
-            on E.EMPLOYE_ID = A.EMPLOYE_ID
          WHERE E.USE_YN='Y'
  		   AND E.AUTH_LEVEL < 4
 		]]>

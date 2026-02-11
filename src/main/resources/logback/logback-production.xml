@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<included scan="false">
+
+    <include resource="logback.shared.xml" />
+
+    <!-- 개별 LOGGING 정책 설정 -->
+    <logger name="kr.co.kpcard.ktree" level="INFO" />
+
+    <!-- ================================================== -->
+    <!-- ROOT LEVEL LOGGING 정책 설정 -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" />
+    </root>
+
+</included>

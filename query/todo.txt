@@ -1,8 +1,35 @@
 kpc_personal_authority 테이블을 사용하지 않고 kpc_emploe 테이블에 auth_level 필드 추가
+
+[PostgreSQL]
+ALTER TABLE KPC_EMPLOYE ADD AUTH_LEVEL INT(4) DEFAULT 0 NOT NULL;
+COMMENT ON COLUMN KPC_EMPLOYE.AUTH_LEVEL IS '권한코드';
+
+[Oracle]
+ALTER TABLE KPC_BACKOFFICE.KPC_EMPLOYE ADD AUTH_LEVEL NUMBER DEFAULT 0 NOT NULL;
+COMMENT ON COLUMN KPC_BACKOFFICE.KPC_EMPLOYE.AUTH_LEVEL IS '권한코드';
+
+- 데이터 마이그레이션
+merge into kpc_backoffice.kpc_employe e
+using kpc_backoffice.kpc_personal_authority a
+   on (e.seq = a.seq)
+ when matched then
+      update set e.auth_level = a.authority_level
+
+[csft 이슈]
 csrf.disabled 로 csrf 우회 차단 해제
+csrf를 사용하려면 ajax 호출 시 csrf 관련 파라미터를 추가해야 함.
 
 thymeleaf 특수성
 th:onclick="'openDissentPop(\'' + ${projectScore.employeId} + '\', \'' + ${projectScore.month} + '\');'"
 => th:attr="onclick=|openDissentPop('${projectScore.employeId}', '${projectScore.month}')|" 
 
+[이슈]
 평가 저장 후 리스트가 정상적으로 표시되지 않음.(검색 조건 유지불가)
+pageType을 저장하기 위한 객체가 필요함(<input type="hidden" id="pageType">)
+
+[actuator 확인]
+curl -s 192.168.3.20:8080/actuator/env | jq '.propertySources[]' | jq 'select(.name == "secret/ktree-v2/development")'
+
+[비교 시 숫자 변환]
+<label>나만 보기 <input type="radio" id="searchOption" name="searchOption" value="" th:checked="${#numbers.formatInteger(sessionAuthLevel, 0) < 1}" /></label>
+<label>전체 보기 <input type="radio" id="searchOption" name="searchOption" value="all" th:checked="${#numbers.formatInteger(sessionAuthLevel, 0) >= 1}" /></label>

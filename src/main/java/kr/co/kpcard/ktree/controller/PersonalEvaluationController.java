@@ -170,7 +170,7 @@ public class PersonalEvaluationController {
 
 				for (Object obj : (List<?>) result.get("resultProjectScore")) {
 					ResultProjectScore resultProjectScore = (ResultProjectScore) obj;
-					logger.debug("resultProjectScore employeId : {}", resultProjectScore.getEmployeId());
+					// logger.debug("resultProjectScore employeId : {}", resultProjectScore.getEmployeId());
 					// resultProjectScore.setUserAuth(ProjectUtil.calcUseAuth(employeId,
 					// resultProjectScore));
 					// resultProjectScore.setUserDissent(ProjectUtil.calcUseDissent(employeId,
@@ -180,7 +180,7 @@ public class PersonalEvaluationController {
 					resultProjectScore.setDissentable(ProjectUtil.calcDissentable(employeId, resultProjectScore));
 
 					resultProjectScore.setMyScores(ProjectUtil.calcMyScores(employeId, scoreHistList));
-					logger.debug("resultProjectScore evaluable : {}", resultProjectScore.isEvaluable());
+					// logger.debug("resultProjectScore evaluable : {}", resultProjectScore.isEvaluable());
 					projectScoreList.add(resultProjectScore);
 				}
 				logger.debug("projectScoreList : {}", projectScoreList);
@@ -246,7 +246,7 @@ public class PersonalEvaluationController {
 
 				for (Object obj : (List<?>) result.get("resultProjectScore")) {
 					ResultProjectScore resultProjectScore = (ResultProjectScore) obj;
-					logger.debug("resultProjectScore employeId : {}", resultProjectScore.getEmployeId());
+					// logger.debug("resultProjectScore employeId : {}", resultProjectScore.getEmployeId());
 					// resultProjectScore.setUserAuth(ProjectUtil.calcUseAuth(employeId,
 					// resultProjectScore));
 					// resultProjectScore.setUserDissent(ProjectUtil.calcUseDissent(employeId,
@@ -256,7 +256,7 @@ public class PersonalEvaluationController {
 					resultProjectScore.setDissentable(ProjectUtil.calcDissentable(employeId, resultProjectScore));
 
 					resultProjectScore.setMyScores(ProjectUtil.calcMyScores(employeId, scoreHistList));
-					logger.debug("resultProjectScore evaluable : {}", resultProjectScore.isEvaluable());
+					//logger.debug("resultProjectScore evaluable : {}", resultProjectScore.isEvaluable());
 					projectScoreList.add(resultProjectScore);
 				}
 				model.addAttribute("projectScoreList", projectScoreList);

@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
-    <include resource="org/springframework/boot/logging/logback/base.xml" />
+<!--
+    <include resource="org/springframework/boot/logging/logback/defaults.xml" />
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml" />	
+-->
 
     <springProfile name="production">
-        <include resource="resources/logback/logback-production.xml" />
+        <include resource="logback/logback-production.xml" />
     </springProfile>
     <springProfile name="development">
-        <include resource="resources/logback/logback-development.xml" />
+        <include resource="logback/logback-development.xml" />
     </springProfile>
     <springProfile name="local">
-        <include resource="resources/logback/logback-local.xml" />
+        <include resource="logback/logback-local.xml" />
     </springProfile>
 </configuration>
