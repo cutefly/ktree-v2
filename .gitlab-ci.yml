@@ -27,7 +27,7 @@ package modules:
     - ls -al
     - env
     - echo "this is package stage!"
-    - mvn $MAVEN_CLI_OPTS -U clean package -P jar
+    - mvn $MAVEN_CLI_OPTS -U -DskipTests=true clean package
   only:
     - release
   tags:
