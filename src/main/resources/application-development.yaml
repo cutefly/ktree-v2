@@ -9,8 +9,9 @@ spring:
       uri: ${VAULT_ADDR}
       connection-timeout: 3000
       read-timeout: 10000
-      authentication: TOKEN
-      token: ${VAULT_TOKEN}
+      authentication: KUBERNETES
+      kubernetes:
+        role: kubernetes-role
       kv:
         enabled: true
         backend: secret
@@ -20,7 +21,7 @@ spring:
 #  datasource:
 #    url: jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=192.168.5.208)(PORT=1522)))(CONNECT_DATA=(SERVICE_NAME=KPCDEV)(SERVER=DEDICATED)))
 #    username: kpc_backoffice
-#    password: back0417!
+#    password: ${DB_PASSWORD}
 #    driver-class-name: oracle.jdbc.OracleDriver
 
 mybatis:
@@ -29,5 +30,3 @@ mybatis:
 server:
   port: 8080
 
-# management.endpoints.web.exposure.include: "*"
-# management.endpoint.env.show-values: always

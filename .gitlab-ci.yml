@@ -14,7 +14,7 @@ stages:
   - deploy
 
 before_script:
-  - export DOCKER_TAG=2.1.7-SNAPSHOT-$(date "+%Y%m%d%H%M%S")
+  - export DOCKER_TAG=3.5.10-SNAPSHOT-$(date "+%Y%m%d%H%M%S")
   - export IMAGE_PREFIX=$DOCKER_REGISTRY_HOST/kr.co.kpcard
   - export ARTIFACT_ID=ktree-v2
   - export IMAGE_NAME=$IMAGE_PREFIX/$ARTIFACT_ID
