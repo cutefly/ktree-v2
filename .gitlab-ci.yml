@@ -1,0 +1,54 @@
+variables:
+  SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
+  GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
+  MAVEN_CLI_OPTS: "-s /.m2/settings.xml --batch-mode"
+  MAVEN_OPTS: "-Dmaven.repo.local=/.m2/repository"
+
+cache:
+  key: "build-target"
+  paths:
+    - target/
+
+stages:
+  - package
+  - deploy
+
+before_script:
+  - export DOCKER_TAG=2.1.7-SNAPSHOT-$(date "+%Y%m%d%H%M%S")
+  - export IMAGE_PREFIX=$DOCKER_REGISTRY_HOST/kr.co.kpcard
+  - export ARTIFACT_ID=ktree-v2
+  - export IMAGE_NAME=$IMAGE_PREFIX/$ARTIFACT_ID
+
+package modules:
+  stage: package
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - pwd
+    - ls -al
+    - env
+    - echo "this is package stage!"
+    - mvn $MAVEN_CLI_OPTS -U clean package -P jar
+  only:
+    - release
+  tags:
+    - docker
+
+deploy to docker registry:
+  stage: deploy
+  image: docker:latest
+  script:
+    - env
+    - docker ps
+    - echo "image building!"
+    - docker build --tag $IMAGE_NAME:$DOCKER_TAG .
+    - docker tag $IMAGE_NAME:$DOCKER_TAG $IMAGE_NAME:latest
+    - docker login --username $DOCKER_REGISTRY_USER --password $DOCKER_REGISTRY_PASSWORD $DOCKER_REGISTRY_HOST
+    - docker push $IMAGE_NAME:$DOCKER_TAG
+    - docker push $IMAGE_NAME:latest
+    - docker images --filter=label=app=$ARTIFACT_ID
+    - echo "push image!"
+    - docker rmi -f $(docker images --filter "label=app=$ARTIFACT_ID" --quiet)
+  only:
+    - release
+  tags:
+    - docker
