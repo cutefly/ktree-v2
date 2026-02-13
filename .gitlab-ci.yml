@@ -21,7 +21,7 @@ before_script:
 
 package modules:
   stage: package
-  image: maven:3.9-eclipse-temurin-21
+  image: ${DOCKER_REGISTRY_PREFIX"-}maven:3.9-eclipse-temurin-21
   script:
     - pwd
     - ls -al
@@ -35,7 +35,7 @@ package modules:
 
 deploy to docker registry:
   stage: deploy
-  image: docker:latest
+  image: ${DOCKER_REGISTRY_PREFIX"-}docker:latest
   script:
     - env
     - docker ps
