@@ -118,7 +118,7 @@ public class PersonalEvaluationController {
 			model.addAttribute("divisionList", divisionList); // 부서리스트
 			model.addAttribute("teamList", teamList); // 팀리스트
 
-			return "/sub/project/projectListAdmin";
+			return "sub/project/projectListAdmin";
 		} else {
 			return "redirect:/";
 		}
@@ -270,7 +270,7 @@ public class PersonalEvaluationController {
 
 		logger.debug("getProjectData | OUT |");
 
-		return "/sub/project/projectDataAdmin";
+		return "sub/project/projectDataAdmin";
 	}
 
 	/**
@@ -487,7 +487,7 @@ public class PersonalEvaluationController {
 			model.addAttribute("divisionList", divisionList); // 부서리스트
 			model.addAttribute("teamList", teamList); // 팀리스트
 
-			return "/sub/employe/employeListAdmin";
+			return "sub/employe/employeListAdmin";
 		} else {
 			return "redirect:/";
 		}
@@ -520,7 +520,7 @@ public class PersonalEvaluationController {
 
 		logger.debug("getEmployeData | OUT |");
 
-		return "/sub/employe/employeDataAdmin";
+		return "sub/employe/employeDataAdmin";
 	}
 
 	/**
@@ -540,7 +540,7 @@ public class PersonalEvaluationController {
 		logger.debug("request performanceList : {}", yyyyMMDefault);
 		request.setAttribute("yyyyMM", yyyyMMDefault);
 
-		// return "/sub/performance/performanceList";
+		// return "sub/performance/performanceList";
 		// 인사평가 정책 변경에 따라 성과/가치 평가 사용 제한(2021.01.29)
 		return "redirect:/";
 	}
@@ -564,7 +564,7 @@ public class PersonalEvaluationController {
 
 		// Admin이 아닌 경우 접근 불가
 		if (request.getSession().getAttribute("employeId").equals("kpc_admin")) {
-			return "/sub/performance/performanceListAdmin";
+			return "sub/performance/performanceListAdmin";
 		} else {
 			return "redirect:/";
 		}
@@ -607,7 +607,7 @@ public class PersonalEvaluationController {
 			throw e;
 		}
 
-		return "/sub/performance/performanceListData";
+		return "sub/performance/performanceListData";
 	}
 
 	/**
@@ -639,7 +639,7 @@ public class PersonalEvaluationController {
 		request.setAttribute("performanceValueList", performanceValueList);
 
 		logger.debug("performanceListData | OUT | performanceValueListSize => " + performanceValueList.size());
-		return "/sub/performance/performanceListDataAdmin";
+		return "sub/performance/performanceListDataAdmin";
 	}
 
 	/**
@@ -666,7 +666,7 @@ public class PersonalEvaluationController {
 				yyyyMM);
 
 		request.setAttribute("performanceValue", performanceValue);
-		return "/sub/performance/performanceConfirm1";
+		return "sub/performance/performanceConfirm1";
 	}
 
 	/**
@@ -693,7 +693,7 @@ public class PersonalEvaluationController {
 				yyyyMM);
 
 		request.setAttribute("performanceValue", performanceValue);
-		return "/sub/performance/performanceConfirm2";
+		return "sub/performance/performanceConfirm2";
 	}
 
 	/**
@@ -730,7 +730,7 @@ public class PersonalEvaluationController {
 		request.setAttribute("performScoreHistory2", (Double) resultMap.get("performScoreHistory2"));
 		request.setAttribute("valueScoreHistory2", (Double) resultMap.get("valueScoreHistory2"));
 
-		return "/sub/performance/performanceData";
+		return "sub/performance/performanceData";
 	}
 
 	/**
@@ -768,7 +768,7 @@ public class PersonalEvaluationController {
 		request.setAttribute("performScoreHistory2", (Double) resultMap.get("performScoreHistory2"));
 		request.setAttribute("valueScoreHistory2", (Double) resultMap.get("valueScoreHistory2"));
 
-		return "/sub/performance/performanceDataAdmin";
+		return "sub/performance/performanceDataAdmin";
 	}
 
 	/**
@@ -941,7 +941,7 @@ public class PersonalEvaluationController {
 
 	@RequestMapping(value = "/statstics")
 	public String statistics() {
-		return "/sub/statstics/statstics";
+		return "sub/statstics/statstics";
 	}
 
 	/**
