@@ -40,7 +40,7 @@ deploy to docker registry:
     - env
     - docker ps
     - echo "image building!"
-    - docker build --tag $IMAGE_NAME:$DOCKER_TAG .
+    - docker build --tag $IMAGE_NAME:$DOCKER_TAG --build-arg DOCKER_REGISTRY_PREFIX=${DOCKER_REGISTRY_PREFIX:-} .
     - docker tag $IMAGE_NAME:$DOCKER_TAG $IMAGE_NAME:latest
     - docker login --username $DOCKER_REGISTRY_USER --password $DOCKER_REGISTRY_PASSWORD $DOCKER_REGISTRY_HOST
     - docker push $IMAGE_NAME:$DOCKER_TAG
