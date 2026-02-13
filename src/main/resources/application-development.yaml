@@ -30,3 +30,5 @@ mybatis:
 server:
   port: 8080
 
+# disable vault health check
+management.health.vault.enabled: false
