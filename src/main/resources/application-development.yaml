@@ -1,6 +1,6 @@
 spring:
   application:
-    name: Ktree
+    name: ktree-v2
 
   config:
     import: optional:vault://
@@ -16,19 +16,12 @@ spring:
         enabled: true
         backend: secret
         application-name: ktree-v2
-
-#spring:
-#  datasource:
-#    url: jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=192.168.5.208)(PORT=1522)))(CONNECT_DATA=(SERVICE_NAME=KPCDEV)(SERVER=DEDICATED)))
-#    username: kpc_backoffice
-#    password: ${DB_PASSWORD}
-#    driver-class-name: oracle.jdbc.OracleDriver
+        config:
+          lifecycle:
+            enabled: false
 
 mybatis:
   mapper-locations: classpath:mappers/*.xml,classpath:mappers/oracle/*.xml
-
-server:
-  port: 8080
 
 # disable vault health check
 management.health.vault.enabled: false

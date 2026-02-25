@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: ktree-v2
+
+  config:
+    import: optional:vault://
+  cloud:
+    vault:
+      uri: ${VAULT_ADDR}
+      connection-timeout: 3000
+      read-timeout: 10000
+      authentication: KUBERNETES
+      kubernetes:
+        role: kubernetes-role
+      kv:
+        enabled: true
+        backend: secret
+        application-name: ktree-v2
+        config:
+          lifecycle:
+            enabled: false
+
+mybatis:
+  mapper-locations: classpath:mappers/*.xml,classpath:mappers/oracle/*.xml
+
+# disable vault health check
+management.health.vault.enabled: false
