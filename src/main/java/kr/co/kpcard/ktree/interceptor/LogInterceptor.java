@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
+import org.slf4j.MDC;
 
 @Slf4j
 @Component
@@ -19,6 +20,7 @@ public class LogInterceptor implements HandlerInterceptor {
             String requestURI = request.getRequestURI();
             String method = request.getMethod();
             String clientIp = getClientIp(request);
+            MDC.put("client.ip", clientIp);
 
             request.setAttribute("startTime", System.currentTimeMillis());
 
@@ -54,6 +56,7 @@ public class LogInterceptor implements HandlerInterceptor {
                         response.getStatus(), executionTime);
             }
         }
+        MDC.remove("client.ip");
     }
 
     private String getClientIp(HttpServletRequest request) {
