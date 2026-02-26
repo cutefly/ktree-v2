@@ -11,6 +11,7 @@ spring:
       read-timeout: 10000
       authentication: KUBERNETES
       kubernetes:
+        kubernetes-path: ${VAULT_KUBERNETES_PATH:kubernetes}
         role: kubernetes-role
       kv:
         enabled: true
