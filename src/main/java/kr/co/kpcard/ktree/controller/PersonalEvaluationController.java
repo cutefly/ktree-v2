@@ -183,7 +183,6 @@ public class PersonalEvaluationController {
 					// logger.debug("resultProjectScore evaluable : {}", resultProjectScore.isEvaluable());
 					projectScoreList.add(resultProjectScore);
 				}
-				logger.debug("projectScoreList : {}", projectScoreList);
 				model.addAttribute("projectScoreList", projectScoreList);
 
 				// logger.debug("scoreHistoryList : {}", result.get("scoreHistory"));
