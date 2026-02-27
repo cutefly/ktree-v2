@@ -15,7 +15,7 @@ spring:
         enabled: true
         backend: secret
         application-name: ktree-v2
-      config:
+      session:
         lifecycle:
           enabled: false
 

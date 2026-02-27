@@ -17,8 +17,8 @@ spring:
         enabled: true
         backend: secret
         application-name: ktree-v2
-      config:
-        lifecycle:
+      session:
+        lifecycle:      
           enabled: false
 
 mybatis:
