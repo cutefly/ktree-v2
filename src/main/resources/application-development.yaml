@@ -1,5 +1,7 @@
 spring:
 
+  config:
+    import: optional:vault://
   cloud:
     vault:
       uri: ${VAULT_ADDR}
