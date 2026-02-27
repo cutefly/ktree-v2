@@ -1,6 +1,4 @@
 spring:
-  application:
-    name: ktree-v2
 
   config:
     import: optional:vault://
@@ -25,5 +23,3 @@ mybatis:
 #management.endpoints.web.exposure.include: ""
 # management.endpoint.env.show-values: always
 
-# disable vault health check
-management.health.vault.enabled: false

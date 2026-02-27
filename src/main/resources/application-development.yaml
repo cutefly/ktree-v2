@@ -1,9 +1,5 @@
 spring:
-  application:
-    name: ktree-v2
 
-  config:
-    import: optional:vault://
   cloud:
     vault:
       uri: ${VAULT_ADDR}
@@ -20,9 +16,3 @@ spring:
       session:
         lifecycle:      
           enabled: false
-
-mybatis:
-  mapper-locations: classpath:mappers/*.xml,classpath:mappers/oracle/*.xml
-
-# disable vault health check
-management.health.vault.enabled: false
