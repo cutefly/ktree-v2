@@ -83,7 +83,10 @@
 		resultType="kr.co.kpcard.ktree.domain.Employe">
 	<![CDATA[ 
 		SELECT EMPLOYE_ID AS employeId, NAME AS name
-		FROM KPC_EMPLOYE WHERE AUTH_LEVEL >= #{authLevel} ORDER BY NAME 
+		  FROM KPC_EMPLOYE 
+		 WHERE AUTH_LEVEL >= #{authLevel}
+		   AND USE_YN = 'Y'
+		 ORDER BY NAME 
 	]]>
 	</select>
 

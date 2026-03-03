@@ -40,7 +40,7 @@
                             <label for="useYn">Use Y/N</label>
                             <select id="useYn" name="useYn" class="form-control">
                                 <option value="">All</option>
-                                <option value="Y" th:selected="${#strings.equals(param.useYn, 'Y')}">Y</option>
+                                <option value="Y" th:selected="${param.useYn == null or #strings.equals(param.useYn, 'Y')}">Y</option>
                                 <option value="N" th:selected="${#strings.equals(param.useYn, 'N')}">N</option>
                             </select>
                         </div>

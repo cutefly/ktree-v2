@@ -88,6 +88,8 @@ public class EmployeController {
         params.put("employeId", employeId);
         params.put("name", name);
         params.put("divisionCode", divisionCode);
+        // 사용여부 기본값 "Y"
+        if ( useYn == null ) useYn = "Y";
         params.put("useYn", useYn);
 
         model.addAttribute("employees", employeService.getEmployeList(params));
