@@ -123,7 +123,7 @@
 			CONFIRM1,
 			CONFIRM2
 		) VALUES ( 
-		    (SELECT coalesce(MAX(SEQ)+1) FROM KPC_EMPLOYE),
+		    (SELECT coalesce(MAX(SEQ)+1, 1) FROM KPC_EMPLOYE),
 		    #{employeId}, 
 			#{name}, 
 			#{pwd},
